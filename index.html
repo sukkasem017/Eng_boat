@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1B365D" />
+  <title>คู่มือการเขียน E-mail ธุรกิจ | Business Email Presentation</title>
+
+  <!-- Google Fonts: Prompt & Sarabun สำหรับภาษาไทยและอังกฤษที่คมชัด -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- เชื่อมต่อไฟล์ CSS ภายนอก -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- แถบควบคุมด้านบน (Top Navigation Bar) -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <path d="M2 7l10 6 10-6" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Business E-mail Guide</span>
+          <span class="brand-sub">สื่อนำเสนอการเขียนอีเมลธุรกิจ</span>
+        </div>
+      </div>
+
+      <!-- ตัวบอกลำดับสไลด์ (Slide Pills) -->
+      <nav class="slide-dots" aria-label="เลือกหน้าสไลด์">
+        <button class="dot-btn active" data-slide="0" aria-label="สไลด์ 1: หน้าปก">1</button>
+        <button class="dot-btn" data-slide="1" aria-label="สไลด์ 2: 6 โครงสร้างสำคัญ">2</button>
+        <button class="dot-btn" data-slide="2" aria-label="สไลด์ 3: ตัวอย่างอีเมล">3</button>
+        <button class="dot-btn" data-slide="3" aria-label="สไลด์ 4: Checklist ก่อนส่ง">4</button>
+        <button class="dot-btn" data-slide="4" aria-label="สไลด์ 5: สรุปและคำถามท้ายคาบ">5</button>
+      </nav>
+
+      <!-- ปุ่มเครื่องมือเสริม (Theme & Fullscreen) -->
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" title="สลับโหมดสว่าง/มืด (ปุ่ม D)" aria-label="สลับโหมดสี">
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="icon-btn" id="fullscreenToggle" title="ขยายเต็มหน้าจอ (ปุ่ม F)" aria-label="ขยายเต็มหน้าจอ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- แถบความคืบหน้า (Progress Bar) -->
+    <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progressBar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- พื้นที่แสดงสไลด์หลัก (Main Presentation Viewport) -->
+    <main class="slides-viewport" id="slidesViewport">
+      
+      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <section class="slide active" data-index="0" aria-label="สไลด์ที่ 1 หน้าปก">
+        <div class="slide-inner hero-layout">
+          <div class="hero-content">
+            <div class="badge-pill">
+              <span class="pulse-dot"></span>
+              <span>Professional Communication</span>
+            </div>
+            <h1 class="hero-title">
+              คู่มือการเขียน <span class="highlight-orange">E-mail</span> ธุรกิจ
+            </h1>
+            <div class="principles-bar">
+              <span>กระชับ</span>
+              <span class="sep">•</span>
+              <span>ชัดเจน</span>
+              <span class="sep">•</span>
+              <span>สุภาพ</span>
+              <span class="sep">•</span>
+              <span>ตรงประเด็น</span>
+            </div>
+            <p class="hero-desc">
+              ยกระดับการสื่อสารในองค์กรและการติดต่องานอย่างมืออาชีพ 
+              เรียนรู้โครงสร้างมาตรฐาน ตัวอย่างจริง และข้อควรระวังก่อนกดส่ง
+            </p>
+
+            <div class="hero-cta-group">
+              <button class="btn-primary btn-lg" id="startBtn">
+                <span>เริ่มการนำเสนอ</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+              <button class="btn-secondary" data-goto="3">
+                <span>ข้ามไปดู Checklist</span>
+              </button>
+            </div>
+
+            <!-- การ์ดภาพรวม 4 หัวข้อ -->
+            <div class="overview-grid">
+              <button class="overview-card" data-goto="1">
+                <span class="ov-num">01</span>
+                <div>
+                  <strong>6 โครงสร้างสำคัญ</strong>
+                  <small>องค์ประกอบครบถ้วน</small>
+                </div>
+              </button>
+              <button class="overview-card" data-goto="2">
+                <span class="ov-num">02</span>
+                <div>
+                  <strong>ตัวอย่างอีเมลจริง</strong>
+                  <small>ติดตามงาน & นัดประชุม</small>
+                </div>
+              </button>
+              <button class="overview-card" data-goto="3">
+                <span class="ov-num">03</span>
+                <div>
+                  <strong>Checklist 4 ข้อ</strong>
+                  <small>ตรวจสอบก่อนกดส่ง</small>
+                </div>
+              </button>
+              <button class="overview-card" data-goto="4">
+                <span class="ov-num">04</span>
+                <div>
+                  <strong>คำถามท้ายคาบ</strong>
+                  <small>ทบทวนความเข้าใจ</small>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- ภาพประกอบเวกเตอร์สไตล์อินโฟกราฟิก -->
+          <div class="hero-visual">
+            <div class="illustration-card">
+              <svg class="hero-svg" viewBox="0 0 460 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพประกอบการเขียนอีเมลธุรกิจ">
+                <!-- วงกลมพื้นหลัง -->
+                <circle cx="230" cy="180" r="150" fill="#E0F2FE" />
+                <circle cx="230" cy="180" r="115" fill="#BAE6FD" opacity="0.5" />
+
+                <!-- ซองจดหมายสีส้มซ้ายบน -->
+                <g transform="translate(55, 65) rotate(-8)">
+                  <rect x="0" y="0" width="76" height="54" rx="8" fill="#F59E0B" />
+                  <path d="M4 4L38 30L72 4" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="14" y="-12" width="48" height="24" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+                  <line x1="22" y1="-4" x2="54" y2="-4" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+                </g>
+
+                <!-- ไอคอนเครื่องหมายถูกสีน้ำเงินเข้ม -->
+                <circle cx="230" cy="48" r="24" fill="#1B365D" />
+                <path d="M220 48L227 55L241 41" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- เครื่องบินกระดาษขวาบน -->
+                <g transform="translate(345, 70)">
+                  <path d="M0 24L64 0L44 54L28 36L0 24Z" fill="#FFFFFF" stroke="#1B365D" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M64 0L28 36L28 50L38 41" fill="#CBD5E1" stroke="#1B365D" stroke-width="3" stroke-linejoin="round" />
+                </g>
+
+                <!-- หน้าต่างอีเมลตรงกลาง -->
+                <g transform="translate(95, 115)">
+                  <rect x="0" y="0" width="270" height="205" rx="14" fill="#FFFFFF" stroke="#1B365D" stroke-width="3.5" />
+                  <!-- แถบหัวหน้าต่าง -->
+                  <path d="M2 14C2 7.37258 7.37258 2 14 2H256C262.627 2 268 7.37258 268 14V32H2V14Z" fill="#1B365D" />
+                  <circle cx="20" cy="17" r="4.5" fill="#EF4444" />
+                  <circle cx="35" cy="17" r="4.5" fill="#F59E0B" />
+                  <circle cx="50" cy="17" r="4.5" fill="#10B981" />
+
+                  <!-- ช่อง To / Subject / Dear -->
+                  <text x="20" y="56" fill="#475569" font-family="Inter, sans-serif" font-size="13" font-weight="600">To:</text>
+                  <rect x="75" y="45" width="140" height="12" rx="6" fill="#E2E8F0" />
+                  <line x1="18" y1="68" x2="252" y2="68" stroke="#E2E8F0" stroke-width="2" />
+
+                  <text x="20" y="90" fill="#475569" font-family="Inter, sans-serif" font-size="13" font-weight="600">Subject:</text>
+                  <rect x="82" y="79" width="160" height="12" rx="6" fill="#FEF3C7" />
+                  <line x1="18" y1="102" x2="252" y2="102" stroke="#E2E8F0" stroke-width="2" />
+
+                  <text x="20" y="125" fill="#1B365D" font-family="Inter, sans-serif" font-size="13" font-weight="700">Dear Khun Somchai,</text>
+                  <rect x="20" y="138" width="220" height="9" rx="4.5" fill="#CBD5E1" />
+                  <rect x="20" y="154" width="190" height="9" rx="4.5" fill="#CBD5E1" />
+                  <rect x="20" y="170" width="145" height="9" rx="4.5" fill="#CBD5E1" />
+
+                  <!-- ปุ่ม Send สีส้ม -->
+                  <rect x="182" y="168" width="70" height="26" rx="8" fill="#F59E0B" />
+                  <text x="217" y="185" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">SEND</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: 6 KEY STRUCTURES ==================== -->
+      <section class="slide" data-index="1" aria-label="สไลด์ที่ 2 โครงสร้างสำคัญ 6 ข้อ">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <span class="section-tag">PART 01 • STRUCTURE</span>
+              <h2>6 โครงสร้างสำคัญของอีเมลธุรกิจ</h2>
+            </div>
+            <div class="header-controls">
+              <button class="btn-chip active" id="showAllStructBtn">แสดงทั้งหมด</button>
+              <button class="btn-chip" id="stepPlayBtn">▶ ไล่ทีละข้อ</button>
+            </div>
+          </div>
+
+          <div class="structure-workspace">
+            <!-- รายการโครงสร้าง 6 ข้อ (ซ้าย) -->
+            <div class="structure-list" id="structureList">
+              <button class="struct-item active" data-step="1" style="--badge-color: #EF4444;">
+                <span class="step-num">1</span>
+                <div class="step-info">
+                  <strong>หัวข้อ (Subject)</strong>
+                  <span>สั้น กระชับ บอกเป้าหมายชัดเจน (6–8 คำ)</span>
+                </div>
+              </button>
+
+              <button class="struct-item active" data-step="2" style="--badge-color: #F59E0B;">
+                <span class="step-num">2</span>
+                <div class="step-info">
+                  <strong>คำขึ้นต้น (Salutation)</strong>
+                  <span>สุภาพ เหมาะสมกับผู้รับ (เรียน / สวัสดี)</span>
+                </div>
+              </button>
+
+              <button class="struct-item active" data-step="3" style="--badge-color: #0EA5E9;">
+                <span class="step-num">3</span>
+                <div class="step-info">
+                  <strong>เกริ่นนำ (Opening)</strong>
+                  <span>บอกวัตถุประสงค์ใน 1–2 ประโยคแรก</span>
+                </div>
+              </button>
+
+              <button class="struct-item active" data-step="4" style="--badge-color: #10B981;">
+                <span class="step-num">4</span>
+                <div class="step-info">
+                  <strong>เนื้อหา (Body)</strong>
+                  <span>สั้น แบ่งย่อหน้า หรือใช้ Bullet Points</span>
+                </div>
+              </button>
+
+              <button class="struct-item active" data-step="5" style="--badge-color: #EAB308;">
+                <span class="step-num">5</span>
+                <div class="step-info">
+                  <strong>สิ่งที่ต้องการ (Call to Action)</strong>
+                  <span>บอกสิ่งที่ต้องการให้ทำ และเดดไลน์ชัดเจน</span>
+                </div>
+              </button>
+
+              <button class="struct-item active" data-step="6" style="--badge-color: #6366F1;">
+                <span class="step-num">6</span>
+                <div class="step-info">
+                  <strong>คำลงท้าย (Sign-off)</strong>
+                  <span>“ขอแสดงความนับถือ” และข้อมูลติดต่อ</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- หน้าต่างอีเมลจำลองแบบโต้ตอบได้ (ขวา) -->
+            <div class="email-mockup-panel">
+              <div class="mockup-window">
+                <div class="window-titlebar">
+                  <div class="window-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+                  <span class="window-title">New Message — คลิกแต่ละส่วนเพื่อดูคำแนะนำ</span>
+                </div>
+
+                <div class="mockup-body">
+                  <div class="mockup-field static-field">
+                    <span class="field-label">To:</span>
+                    <span class="field-value">somchai.p@company.co.th</span>
+                  </div>
+
+                  <div class="mockup-zone highlighted" data-zone="1" style="--zone-color: #EF4444;">
+                    <span class="zone-badge">1. Subject</span>
+                    <div class="mockup-field">
+                      <span class="field-label">Subject:</span>
+                      <strong>ขออนุมัติงบประมาณจัดงานสัมมนาประจำปี 2026</strong>
+                    </div>
+                  </div>
+
+                  <div class="mockup-zone highlighted" data-zone="2" style="--zone-color: #F59E0B;">
+                    <span class="zone-badge">2. Salutation</span>
+                    <p>เรียน คุณสมชาย ใจดี (ผู้จัดการฝ่ายการตลาด)</p>
+                  </div>
+
+                  <div class="mockup-zone highlighted" data-zone="3" style="--zone-color: #0EA5E9;">
+                    <span class="zone-badge">3. Opening</span>
+                    <p>ทางทีมงานขอส่งรายละเอียดงบประมาณสำหรับการจัดงานสัมมนาประจำปี 2026 เพื่อขอรับการพิจารณาอนุมัติครับ</p>
+                  </div>
+
+                  <div class="mockup-zone highlighted" data-zone="4" style="--zone-color: #10B981;">
+                    <span class="zone-badge">4. Body</span>
+                    <ul>
+                      <li><strong>วันจัดงาน:</strong> วันศุกร์ที่ 18 ธันวาคม 2026</li>
+                      <li><strong>งบประมาณรวม:</strong> 45,000 บาท (รายละเอียดตามไฟล์แนบ)</li>
+                    </ul>
+                  </div>
+
+                  <div class="mockup-zone highlighted" data-zone="5" style="--zone-color: #EAB308;">
+                    <span class="zone-badge">5. Call to Action</span>
+                    <p>รบกวนพิจารณาและแจ้งผลการอนุมัติภายใน<strong>วันพุธที่ 9 ธันวาคม เวลา 16.00 น.</strong> ครับ</p>
+                  </div>
+
+                  <div class="mockup-zone highlighted" data-zone="6" style="--zone-color: #6366F1;">
+                    <span class="zone-badge">6. Sign-off</span>
+                    <p>ขอแสดงความนับถือ<br /><strong>นายสุขเกษม นิยมรัตน์</strong> | เจ้าหน้าที่ประสานงานโครงการ | โทร. 08X-XXX-XXXX</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- กล่องคำอธิบายเจาะลึกด้านล่างหน้าต่างอีเมล -->
+              <div class="tip-box" id="structureTipBox">
+                <span class="tip-icon">💡</span>
+                <p id="structureTipText">
+                  <strong>เคล็ดลับ:</strong> คลิกเลือกหัวข้อ 1–6 ด้านซ้าย หรือคลิกที่ส่วนต่างๆ บนหน้าต่างอีเมลเพื่อเน้นดูทีละส่วนได้ทันที
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: EMAIL TEMPLATES ==================== -->
+      <section class="slide" data-index="2" aria-label="สไลด์ที่ 3 ตัวอย่างอีเมลธุรกิจ">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <span class="section-tag">PART 02 • EXAMPLES</span>
+              <h2>ตัวอย่างอีเมลธุรกิจที่ใช้บ่อย</h2>
+            </div>
+
+            <div class="header-controls">
+              <label class="toggle-switch">
+                <input type="checkbox" id="badgeToggle" checked />
+                <span class="slider"></span>
+                <span class="toggle-label">แสดงป้ายโครงสร้าง 1–6</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- แท็บเลือกประเภทอีเมล -->
+          <div class="template-tabs" role="tablist">
+            <button class="tab-btn active" data-template="followup" role="tab" aria-selected="true">
+              📌 แบบที่ 1: อีเมลติดตามงาน (Follow-up)
+            </button>
+            <button class="tab-btn" data-template="meeting" role="tab" aria-selected="false">
+              📅 แบบที่ 2: อีเมลนัดหมายประชุม (Meeting)
+            </button>
+            <button class="tab-btn" data-template="request" role="tab" aria-selected="false">
+              📄 แบบที่ 3: อีเมลขอข้อมูล / เสนองาน (Inquiry)
+            </button>
+          </div>
+
+          <!-- กล่องแสดงเนื้อหาอีเมลตัวอย่าง -->
+          <div class="template-card show-badges" id="templateCard">
+            <div class="template-toolbar">
+              <span class="template-meta" id="templateMeta">ใช้เมื่อ: ต้องการติดตามความคืบหน้าอย่างสุภาพ ไม่กดดัน</span>
+              <button class="btn-primary btn-sm" id="copyTemplateBtn">
+                <span id="copyBtnIcon">📋</span>
+                <span id="copyBtnText">คัดลอกตัวอย่าง</span>
+              </button>
+            </div>
+
+            <div class="template-content" id="templateContent">
+              <!-- เนื้อหาจะถูกอัปเดตผ่าน JavaScript -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: CHECKLIST BEFORE SENDING ==================== -->
+      <section class="slide" data-index="3" aria-label="สไลด์ที่ 4 Checklist ก่อนกดส่ง">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <span class="section-tag">PART 03 • QUALITY CHECK</span>
+              <h2>Checklist 4 ข้อสำคัญก่อนกดส่ง</h2>
+            </div>
+            <div class="checklist-counter" id="checklistCounter">
+              ตรวจสอบแล้ว <strong>0 / 4</strong> ข้อ
+            </div>
+          </div>
+
+          <div class="checklist-layout">
+            <!-- ฝั่งซ้าย: รายการติ๊กถูก 4 ข้อ -->
+            <div class="checklist-items" id="checklistItems">
+              <div class="check-card active-detail" data-check="0">
+                <button class="check-box-btn" aria-label="ติ๊กตรวจสอบข้อ 1">
+                  <span class="checkmark">✓</span>
+                </button>
+                <div class="check-text">
+                  <strong>1. ตรวจสอบผู้รับ (To / CC / BCC)</strong>
+                  <span>ส่งหาใครบ้าง ระบุอีเมลและระดับผู้รับให้ถูกต้อง</span>
+                </div>
+                <span class="detail-arrow">ดูรายละเอียด ›</span>
+              </div>
+
+              <div class="check-card" data-check="1">
+                <button class="check-box-btn" aria-label="ติ๊กตรวจสอบข้อ 2">
+                  <span class="checkmark">✓</span>
+                </button>
+                <div class="check-text">
+                  <strong>2. ตรวจสอบไฟล์แนบ (Attachments)</strong>
+                  <span>แนบไฟล์ครบถ้วน และตั้งชื่อไฟล์ให้สื่อความหมายชัดเจน</span>
+                </div>
+                <span class="detail-arrow">ดูรายละเอียด ›</span>
+              </div>
+
+              <div class="check-card" data-check="2">
+                <button class="check-box-btn" aria-label="ติ๊กตรวจสอบข้อ 3">
+                  <span class="checkmark">✓</span>
+                </button>
+                <div class="check-text">
+                  <strong>3. ตรวจทานคำผิดและน้ำเสียง</strong>
+                  <span>ตรวจตัวสะกด ชื่อบุคคล และใช้น้ำเสียงสุภาพเป็นมืออาชีพ</span>
+                </div>
+                <span class="detail-arrow">ดูรายละเอียด ›</span>
+              </div>
+
+              <div class="check-card" data-check="3">
+                <button class="check-box-btn" aria-label="ติ๊กตรวจสอบข้อ 4">
+                  <span class="checkmark">✓</span>
+                </button>
+                <div class="check-text">
+                  <strong>4. เลือกใช้ Reply / Reply All ให้เหมาะสม</strong>
+                  <span>ตอบกลับเฉพาะผู้เกี่ยวข้อง ไม่รบกวนคนทั้งองค์กรโดยไม่จำเป็น</span>
+                </div>
+                <span class="detail-arrow">ดูรายละเอียด ›</span>
+              </div>
+            </div>
+
+            <!-- ฝั่งขวา: กล่องรายละเอียดเชิงลึก + ปุ่มจำลองการส่ง -->
+            <div class="checklist-detail-panel">
+              <div class="detail-card" id="checkDetailCard">
+                <!-- รายละเอียดจะถูกอัปเดตตามข้อที่เลือก -->
+              </div>
+
+              <div class="send-simulator">
+                <button class="btn-send-test" id="testSendBtn">
+                  <span>กดส่งอีเมลทดสอบ</span>
+                  <span class="plane-icon" id="planeIcon">✈️</span>
+                </button>
+                <p class="sim-hint" id="simHint">ลองติ๊กตรวจสอบให้ครบทั้ง 4 ข้อ แล้วกดปุ่มส่งอีเมลด้านบน!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: SUMMARY & INTERACTIVE QUIZ ==================== -->
+      <section class="slide" data-index="4" aria-label="สไลด์ที่ 5 สรุปและคำถามทบทวน">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <span class="section-tag">PART 04 • WRAP UP & QUIZ</span>
+              <h2>สรุปหัวใจสำคัญ & คำถามทบทวนหน้าชั้นเรียน</h2>
+            </div>
+            <button class="btn-secondary btn-sm" data-goto="0">↺ กลับไปหน้าแรก</button>
+          </div>
+
+          <div class="summary-quiz-grid">
+            <!-- ฝั่งซ้าย: หลักการ 4C -->
+            <div class="summary-box">
+              <h3>หลักจำง่าย 4C สำหรับ Business E-mail</h3>
+              <div class="four-c-list">
+                <div class="c-item">
+                  <span class="c-letter">C</span>
+                  <div>
+                    <strong>Concise (กระชับ)</strong>
+                    <p>ย่อหน้าสั้น 2–3 บรรทัด อ่านจบไวใน 30 วินาที</p>
+                  </div>
+                </div>
+                <div class="c-item">
+                  <span class="c-letter">C</span>
+                  <div>
+                    <strong>Clear (ชัดเจน)</strong>
+                    <p>หัวข้อตรงเรื่อง ระบุสิ่งที่ต้องการและเดดไลน์ชัดเจน</p>
+                  </div>
+                </div>
+                <div class="c-item">
+                  <span class="c-letter">C</span>
+                  <div>
+                    <strong>Courteous (สุภาพ)</strong>
+                    <p>ใช้คำขึ้นต้น-ลงท้ายเหมาะสม เลี่ยงคำสั่งแข็งทื่อ</p>
+                  </div>
+                </div>
+                <div class="c-item">
+                  <span class="c-letter">C</span>
+                  <div>
+                    <strong>Complete (ครบถ้วน)</strong>
+                    <p>ตรวจผู้รับ ไฟล์แนบ และข้อมูลติดต่อครบก่อนกดส่ง</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ฝั่งขวา: มินิควิซถามเพื่อนในห้อง -->
+            <div class="quiz-box">
+              <div class="quiz-top">
+                <span class="quiz-badge">คำถามชวนคิด (<span id="quizNum">1</span>/3)</span>
+                <button class="btn-chip" id="nextQuizBtn">ข้อถัดไป ›</button>
+              </div>
+              <h3 class="quiz-question" id="quizQuestion">กำลังโหลดคำถาม...</h3>
+              <div class="quiz-options" id="quizOptions"></div>
+              <div class="quiz-feedback" id="quizFeedback"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- แถบควบคุมด้านล่าง (Bottom Navigation Bar - ออกแบบให้กดง่ายบนมือถือ/แท็บเล็ต) -->
+    <footer class="bottom-bar">
+      <button class="nav-btn" id="prevBtn" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+          <path d="M19 12H5M11 19l-7-7 7-7" />
+        </svg>
+        <span>ก่อนหน้า</span>
+      </button>
+
+      <div class="slide-status">
+        <span id="slideIndicator">สไลด์ 1 / 5</span>
+        <span class="swipe-hint">• ปัดซ้าย-ขวา หรือใช้ปุ่มลูกศร</span>
+      </div>
+
+      <button class="nav-btn primary" id="nextBtn">
+        <span>ถัดไป</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </button>
+    </footer>
+
+    <!-- กล่องแจ้งเตือน Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- เชื่อมต่อไฟล์ JavaScript ภายนอก -->
+  <script src="script.js"></script>
+</body>
+</html>
